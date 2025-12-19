@@ -4,11 +4,11 @@
 
             <!-- About Section -->
             <div class="col-span-1 md:col-span-2">
-                <h3 class="text-2xl font-bold text-white mb-4 border-b-2 border-green-500 pb-2 inline-block">
-                    PWM Jambi
+                <h3 class="text-2xl font-bold text-white mb-4 border-b-2 border-blue-500 pb-2 inline-block">
+                    {{ config('site.name', 'UmamEdu') }}
                 </h3>
                 <p class="text-gray-400 leading-relaxed">
-                    Website resmi Pimpinan Wilayah Muhammadiyah Jambi. Menjadi pusat informasi, dakwah, dan layanan umat yang terpercaya dan mencerahkan.
+                    {{ config('site.footer_description', 'Platform edukasi terpercaya dan mencerahkan.') }}
                 </p>
             </div>
 
@@ -17,23 +17,23 @@
                 <h3 class="text-xl font-semibold text-white mb-4">Navigasi</h3>
                 <ul class="space-y-2">
                     <li>
-                        <a href="{{ route('posts.index') }}" class="hover:text-green-400 transition-colors duration-300 flex items-center">
+                        <a href="{{ route('posts.index') }}" class="hover:text-blue-400 transition-colors duration-300 flex items-center">
                             <i class="fas fa-home mr-2"></i> Home
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('posts.search') }}" class="hover:text-green-400 transition-colors duration-300 flex items-center">
+                        <a href="{{ route('posts.search') }}" class="hover:text-blue-400 transition-colors duration-300 flex items-center">
                             <i class="fas fa-newspaper mr-2"></i> Berita
                         </a>
                     </li>
                     {{-- Add other links with icons --}}
                     <li>
-                        <a href="#" class="hover:text-green-400 transition-colors duration-300 flex items-center">
+                        <a href="#" class="hover:text-blue-400 transition-colors duration-300 flex items-center">
                             <i class="fas fa-info-circle mr-2"></i> Tentang Kami
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="hover:text-green-400 transition-colors duration-300 flex items-center">
+                        <a href="#" class="hover:text-blue-400 transition-colors duration-300 flex items-center">
                             <i class="fas fa-envelope mr-2"></i> Kontak
                         </a>
                     </li>
@@ -63,7 +63,7 @@
 
         <!-- Copyright -->
         <div class="border-t border-gray-800 mt-8 pt-6 text-center">
-            <p class="text-gray-500">&copy; {{ date('Y') }} PWM Jambi. Hak Cipta Dilindungi.</p>
+            <p class="text-gray-500">&copy; {{ date('Y') }} {{ config('site.name', 'UmamEdu') }}. Hak Cipta Dilindungi.</p>
         </div>
     </div>
 </footer>

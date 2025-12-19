@@ -114,7 +114,7 @@
 
                 <!-- Autoplay Toggle -->
                 <div class="absolute top-4 right-4">
-                    <button @click="autoplay = !autoplay" :class="autoplay ? 'bg-green-500' : 'bg-gray-500'"
+                    <button @click="autoplay = !autoplay" :class="autoplay ? 'bg-blue-600' : 'bg-gray-500'"
                         class="text-white p-2 rounded-full shadow-md transition-colors">
                         <i class="fas" :class="autoplay ? 'fa-pause' : 'fa-play'"></i>
                     </button>
@@ -175,7 +175,7 @@
             </div>
             <div class="hidden md:block">
                 <a href="{{ route('posts.search') }}"
-                    class="text-green-700 hover:text-green-800 font-medium flex items-center transition-colors">
+                    class="text-blue-700 hover:text-blue-800 font-medium flex items-center transition-colors">
                     <span>Lihat Semua Artikel</span>
                     <i class="fas fa-arrow-right ml-2"></i>
                 </a>
@@ -190,7 +190,7 @@
         <!-- Mobile View All Button -->
         <div class="mt-8 md:hidden text-center">
             <a href="{{ route("posts.search") }}"
-                class="inline-block bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-6 rounded-lg transition-colors">
+                class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition-colors">
                 <span>Lihat Semua Artikel</span>
                 <i class="fas fa-arrow-right ml-2"></i>
             </a>
@@ -200,7 +200,7 @@
     {{-- Post Video --}}
     <div class="mb-8">
         <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
-            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
             </svg>
@@ -241,7 +241,7 @@
                         <button
                             class="w-16 h-16 bg-white bg-opacity-90 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110 hover:bg-opacity-100 shadow-2xl"
                             :class="isHovered ? 'scale-110 bg-opacity-100' : 'scale-100'" @click="showPlayButton = false">
-                            <svg class="w-8 h-8 text-green-600 ml-1" fill="currentColor" viewBox="0 0 20 20">
+                            <svg class="w-8 h-8 text-blue-600 ml-1" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd"
                                     d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"
                                     clip-rule="evenodd"></path>
@@ -252,7 +252,7 @@
                     <!-- Video Info Overlay -->
                     <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
                         <div class="flex items-center gap-3 mb-2">
-                            <span class="bg-green-600 text-white text-xs px-2 py-1 rounded">
+                            <span class="bg-blue-600 text-white text-xs px-2 py-1 rounded">
                                 {{ $featuredVideo->duration ?? '00:00' }}
                             </span>
                             <span class="text-sm opacity-90">
@@ -264,7 +264,7 @@
                         </div>
                         <h4 class="text-xl md:text-2xl font-bold mb-2 leading-tight">
                             <a href="{{ route('posts.show', $featuredVideo->slug) }}"
-                                class="hover:text-green-300 transition-colors duration-200">
+                                class="hover:text-blue-300 transition-colors duration-200">
                                 {{ $featuredVideo->title }}
                             </a>
                         </h4>
@@ -341,7 +341,7 @@
                             :class="isHovered ? 'bg-opacity-20' : 'bg-opacity-30'">
                             <div class="w-8 h-8 bg-white bg-opacity-90 rounded-full flex items-center justify-center transition-all duration-300"
                                 :class="isHovered ? 'scale-110 bg-opacity-100' : ''">
-                                <svg class="w-4 h-4 text-green-600 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                <svg class="w-4 h-4 text-blue-600 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd"
                                         d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"
                                         clip-rule="evenodd"></path>
@@ -360,8 +360,8 @@
                     <div class="flex-1 min-w-0">
                         <h4 class="text-lg font-bold text-gray-800 mb-2 leading-tight">
                             <a href="{{ route('posts.show', $video->slug) }}"
-                                class="hover:text-green-700 transition-colors duration-200 line-clamp-2"
-                                :class="isHovered ? 'text-green-700 underline' : 'text-gray-800'">
+                                class="hover:text-blue-700 transition-colors duration-200 line-clamp-2"
+                                :class="isHovered ? 'text-blue-700 underline' : 'text-gray-800'">
                                 {{ $video->title }}
                             </a>
                         </h4>
@@ -551,20 +551,20 @@
                     </div>
                     <div class="p-5">
                         <h4 class="text-lg font-bold text-gray-800 mb-2 line-clamp-2 leading-tight">
-                            <a href="{{ url('posts') }}/${post.slug}" class="hover:text-green-700 transition-colors">${post.title}</a>
+                            <a href="{{ url('posts') }}/${post.slug}" class="hover:text-blue-700 transition-colors">${post.title}</a>
                         </h4>
                         <p class="text-gray-600 text-sm mb-4 line-clamp-2">${post.excerpt ?? ''}</p>
                         <div class="flex items-center justify-between pt-4 border-t border-gray-100">
                             <div class="flex items-center">
-                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-2">
-                                    <i class="fas fa-user text-green-600 text-xs"></i>
+                                <div class="w-8 h-8 bg-blue-50 rounded-full flex items-center justify-center mr-2">
+                                    <i class="fas fa-user text-blue-600 text-xs"></i>
                                 </div>
                                 <div>
                                     <p class="text-xs font-medium text-gray-700">${post.author_name}</p>
                                     <p class="text-xs text-gray-500">${post.published_at}</p>
                                 </div>
                             </div>
-                            <a href="{{ url('posts') }}/${post.slug}" class="text-green-700 hover:text-green-800 text-sm font-medium flex items-center transition-colors">
+                            <a href="{{ url('posts') }}/${post.slug}" class="text-blue-700 hover:text-blue-800 text-sm font-medium flex items-center transition-colors">
                                 Baca <i class="fas fa-arrow-right ml-1 text-xs"></i>
                             </a>
                         </div>

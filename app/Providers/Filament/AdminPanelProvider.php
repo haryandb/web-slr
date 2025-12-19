@@ -35,7 +35,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login(Login::class)
             ->profile(EditProfile::class)
-            ->brandName('PWM Jambi')
+            ->brandName(config('site.name', 'UmamEdu'))
             ->brandLogo(asset('images/logo.svg'))
             ->colors([
                 'primary' => Color::Amber,

@@ -13,7 +13,7 @@
                     </div>
                     <div>
                         <h4 class="text-base font-semibold leading-tight">
-                            <a href="{{ route('posts.show', $post->slug) }}" class="hover:text-green-700 transition-colors">
+                            <a href="{{ route('posts.show', $post->slug) }}" class="hover:text-blue-700 transition-colors">
                                 {{ $post->title }}
                             </a>
                         </h4>
@@ -24,7 +24,7 @@
         </div>
          <div class="mt-4">
             <a href="{{ route('posts.by_category', 'profil') }}"
-                class="text-green-700 hover:text-green-800 font-medium flex items-center transition-colors text-sm">
+                class="text-blue-700 hover:text-blue-800 font-medium flex items-center transition-colors text-sm">
                 <span>Lihat Semua Profil</span>
                 <i class="fas fa-arrow-right ml-2"></i>
             </a>

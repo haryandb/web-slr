@@ -14,7 +14,7 @@
                 <div class="flex items-start gap-3 pb-4 border-b border-gray-100 last:border-b-0 last:pb-0">
                     <!-- Nomor urut -->
                     <div class="flex-shrink-0">
-                        <div class="w-7 h-7 bg-green-600 text-white rounded flex items-center justify-center">
+                        <div class="w-7 h-7 bg-blue-600 text-white rounded flex items-center justify-center">
                             <span class="text-sm font-bold">{{ $index + 1 }}</span>
                         </div>
                     </div>
@@ -22,7 +22,7 @@
                     <!-- Konten -->
                     <div class="flex-1 min-w-0">
                         <a href="{{ route('posts.show', $post->slug) }}"
-                            class="block text-gray-800 font-medium leading-tight line-clamp-2 hover:text-green-700 transition-colors duration-200 mb-1">
+                            class="block text-gray-800 font-medium leading-tight line-clamp-2 hover:text-blue-700 transition-colors duration-200 mb-1">
                             {{ $post->title }}
                         </a>
                         <div class="flex items-center text-xs text-gray-500">
@@ -44,7 +44,7 @@
         <!-- Footer -->
         {{-- @if (count($popularPostsThisWeek) > 0)
         <div class="mt-4 pt-3 border-t border-gray-100">
-            <a href="" class="inline-flex items-center text-sm font-medium text-green-700 hover:text-green-800">
+            <a href="" class="inline-flex items-center text-sm font-medium text-blue-700 hover:text-blue-800">
                 <span>Lihat semua trending</span>
                 <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />

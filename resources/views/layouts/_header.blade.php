@@ -11,7 +11,7 @@
          x-transition:enter-end="opacity-100 transform translate-y-0"
          x-transition:leave="transition ease-in duration-100"
          x-transition:leave-start="opacity-100 transform translate-y-0"
-         x-transition:leave-end="opacity-0 transform -translate-y-full" class="gradient-bg text-green-800 py-2">
+         x-transition:leave-end="opacity-0 transform -translate-y-full" class="gradient-bg text-blue-800 py-2">
         <div class="container mx-auto px-4 flex justify-between items-center">
             <div class="text-sm flex items-center space-x-2">
                 <i class="fas fa-clock animate-pulse"></i>
@@ -37,12 +37,12 @@
             <!-- Logo dengan animasi -->
             <div class="flex items-center space-x-4 ">
                 <div
-                    class="bg-gradient-to-br from-green-700 to-green-800 text-white p-3 rounded-lg shadow-md transform transition duration-500">
-                    <i class="fas fa-mosque text-2xl"></i>
+                    class="bg-gradient-to-br from-blue-700 to-blue-800 text-white p-3 rounded-lg shadow-md transform transition duration-500">
+                    <i class="{{ config('site.icon') }} text-2xl"></i>
                 </div>
                 <div class="fade-in">
-                    <h1 class="text-2xl font-bold text-green-800 tracking-tight">PWM Jambi</h1>
-                    <p class="text-sm text-gray-600 mt-1">Gerakan Islam, Dakwah Amar Ma'ruf Nahi Munkar</p>
+                    <h1 class="text-2xl font-bold text-blue-800 tracking-tight">{{ config('site.name') }}</h1>
+                    <p class="text-sm text-gray-600 mt-1">{{ config('site.description') }}</p>
                 </div>
             </div>
 
@@ -50,7 +50,7 @@
             <div class="hidden md:flex items-center fade-in">
                 <div class="relative transform transition duration-500 hover:scale-105">
                     <form action="{{ route('posts.search') }}">
-                        <input type="text" placeholder="Cari informasi..."
+                        <input type="text" placeholder="{{ config('site.search_placeholder') }}"
                                class="pl-10 pr-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent w-64 transition-all duration-300"
                                name="s" value="{{ request('s') }}">
                     </form>
@@ -63,7 +63,7 @@
             <!-- Mobile Menu Button dengan animasi -->
             <div class="md:hidden">
                 <button @click="mobileMenuOpen = !mobileMenuOpen"
-                        class="text-green-800 focus:outline-none transition-transform duration-300 transform hover:scale-110">
+                        class="text-blue-800 focus:outline-none transition-transform duration-300 transform hover:scale-110">
                     <i class="fas fa-bars text-2xl" x-bind:class="mobileMenuOpen ? 'fa-times' : 'fa-bars'"></i>
                 </button>
             </div>
@@ -77,7 +77,7 @@
                         @if ($menu->children->isEmpty())
                             {{-- Regular Menu Item --}}
                             <a href="{{ url($menu->link) }}"
-                               class="nav-link text-green-800 font-medium hover:text-green-600 transition-all duration-300 flex items-center">
+                               class="nav-link text-blue-800 font-medium hover:text-blue-600 transition-all duration-300 flex items-center">
                                 @if($menu->icon)
                                     <i class="{{ $menu->icon }} mr-2 text-amber-600"></i>
                                 @endif {{ $menu->name }}
@@ -86,7 +86,7 @@
                             {{-- Dropdown Menu Item --}}
                             <div class="relative flex items-center" x-data="{ open: false }">
                                 <button @click="open = !open"
-                                        class="nav-link text-green-800 font-medium hover:text-green-600 transition-all duration-300 flex items-center"
+                                        class="nav-link text-blue-800 font-medium hover:text-blue-600 transition-all duration-300 flex items-center"
                                         :class="open ? 'text-amber-600' : ''">
                                     @if($menu->icon)
                                         <i class="{{ $menu->icon }} mr-2 text-amber-600"></i>
@@ -131,7 +131,7 @@
                 @if(isset($menus))
                     @foreach ($menus as $menu)
                         <a href="{{ url($menu->link) }}"
-                           class="text-green-800 font-medium hover:text-green-600 transition-all duration-300 flex items-center py-2 border-b border-gray-100">
+                           class="text-blue-800 font-medium hover:text-blue-600 transition-all duration-300 flex items-center py-2 border-b border-gray-100">
                             @if($menu->icon)
                                 <i class="{{ $menu->icon }} mr-3 text-amber-600 w-5 text-center"></i>
                             @endif {{ $menu->name }}
@@ -139,7 +139,7 @@
                         @if ($menu->children->isNotEmpty())
                             @foreach ($menu->children as $child)
                                 <a href="{{ url($child->link) }}"
-                                   class="text-gray-600 font-medium hover:text-green-600 transition-all duration-300 flex items-center py-2 pl-8 border-b border-gray-100">
+                                   class="text-gray-600 font-medium hover:text-blue-600 transition-all duration-300 flex items-center py-2 pl-8 border-b border-gray-100">
                                     @if($child->icon)
                                         <i class="{{ $child->icon }} mr-3 text-amber-600 w-5 text-center"></i>
                                     @endif {{ $child->name }}
@@ -151,7 +151,7 @@
 
                 <!-- Mobile Search -->
                 <div class="relative mt-4 transform transition duration-500 hover:scale-105">
-                    <input type="text" placeholder="Cari informasi..."
+                    <input type="text" placeholder="{{ config('site.search_placeholder') }}"
                            class="pl-10 pr-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent w-full transition-all duration-300">
                     <div class="absolute left-3 top-2.5 text-gray-400">
                         <i class="fas fa-search"></i>
