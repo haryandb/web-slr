@@ -33,6 +33,7 @@ class DatabaseSeeder extends Seeder
             TagSeeder::class,
             PostSeeder::class,
             MenuSeeder::class,
+            ProfilPostSeeder::class,
         ]);
     }
 }
