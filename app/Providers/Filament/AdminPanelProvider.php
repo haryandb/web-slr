@@ -36,7 +36,7 @@ class AdminPanelProvider extends PanelProvider
             ->login(Login::class)
             ->profile(EditProfile::class)
             ->brandName(config('site.name', 'UmamEdu'))
-            ->brandLogo(asset(config('site.logo')))
+//            ->brandLogo(asset(config('site.logo')))
             ->colors([
                 'primary' => Color::Amber,
             ])

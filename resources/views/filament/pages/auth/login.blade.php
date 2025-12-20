@@ -1,4 +1,4 @@
-<div class="flex items-center justify-center min-h-screen dark:bg-gray-900">
+<div class="flex items-center justify-center dark:bg-gray-900">
     <div class="w-full max-w-sm">
 
         <div class="p-8 space-y-6 bg-white rounded-lg shadow-md dark:bg-gray-800">
