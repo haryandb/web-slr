@@ -1,6 +1,63 @@
 @extends('layouts.app')
 
 @section('content')
+    <!-- Image Slider -->
+    <div class="mb-8 relative rounded-xl overflow-hidden shadow-xl" x-data="{
+        activeSlide: 0,
+        slides: [
+            'https://picsum.photos/seed/slide1/1200/500',
+            'https://picsum.photos/seed/slide2/1200/500',
+            'https://picsum.photos/seed/slide3/1200/500',
+            'https://picsum.photos/seed/slide4/1200/500',
+            'https://picsum.photos/seed/slide5/1200/500',
+        ],
+        autoplay: true,
+        autoplayInterval: 3000,
+        init() {
+            if (this.autoplay) {
+                setInterval(() => {
+                    this.activeSlide = (this.activeSlide + 1) % this.slides.length;
+                }, this.autoplayInterval);
+            }
+        }
+    }">
+        <div class="relative overflow-hidden rounded-xl">
+            <!-- Slides Container -->
+            <div class="flex transition-transform duration-500 ease-in-out" :style="`transform: translateX(-${activeSlide * 100}%)`">
+                <template x-for="(slide, index) in slides" :key="index">
+                    <div class="w-full flex-shrink-0">
+                        <div class="relative" style="padding-top: 41.66%;"> {{-- 1200x500 aspect ratio --}}
+                            <img :src="slide" alt="Image slide" class="absolute top-0 left-0 w-full h-full object-cover">
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <button @click="activeSlide = (activeSlide - 1 + slides.length) % slides.length"
+                class="absolute top-1/2 left-4 -translate-y-1/2 bg-white bg-opacity-20 backdrop-blur-sm text-white p-3 rounded-full shadow-lg focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+            </button>
+            <button @click="activeSlide = (activeSlide + 1) % slides.length"
+                class="absolute top-1/2 right-4 -translate-y-1/2 bg-white bg-opacity-20 backdrop-blur-sm text-white p-3 rounded-full shadow-lg focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </button>
+
+            <!-- Dots Indicator -->
+            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
+                <template x-for="(slide, index) in slides" :key="index">
+                    <button @click="activeSlide = index"
+                        :class="{ 'bg-white': activeSlide === index, 'bg-white/50': activeSlide !== index }"
+                        class="w-3 h-3 rounded-full transition-colors"></button>
+                </template>
+            </div>
+        </div>
+    </div>
+
     <div class="container mx-auto fade-in">
         <!-- Carousel -->
         <div class="mb-8 relative rounded-xl overflow-hidden shadow-xl hover-lift" x-data="{
