@@ -35,15 +35,14 @@
     <div class="container mx-auto px-4 py-4">
         <div class="flex justify-between items-center">
             <!-- Logo dengan animasi -->
-            <div class="flex items-center space-x-4 ">
-                <div
-                    class="bg-gradient-to-br from-blue-700 to-blue-800 text-white p-3 rounded-lg shadow-md transform transition duration-500">
-                    <i class="{{ config('site.icon') }} text-2xl"></i>
-                </div>
-                <div class="fade-in">
-                    <h1 class="text-2xl font-bold text-blue-800 tracking-tight">{{ config('site.name') }}</h1>
-                    <p class="text-sm text-gray-600 mt-1">{{ config('site.description') }}</p>
-                </div>
+            <div class="flex items-center space-x-4">
+                <a href="{{ url('/') }}" class="flex items-center space-x-2">
+                    <img src="{{ asset(config('site.logo')) }}" alt="{{ config('site.name') }} Logo" class="h-16">
+                    <div class="fade-in">
+                        <h1 class="text-2xl font-bold text-blue-800 tracking-tight">{{ config('site.name') }}</h1>
+                        <p class="text-sm text-gray-600 mt-1">{{ config('site.description') }}</p>
+                    </div>
+                </a>
             </div>
 
             <!-- Search Bar dengan animasi -->
