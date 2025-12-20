@@ -1,15 +1,13 @@
 @extends('layouts.app')
 
-@section('content')
+@section('hero')
     <!-- Image Slider -->
-    <div class="mb-8 relative rounded-xl overflow-hidden shadow-xl" x-data="{
+    <div class="mb-8" x-data="{
         activeSlide: 0,
         slides: [
-            'https://picsum.photos/seed/slide1/1200/500',
-            'https://picsum.photos/seed/slide2/1200/500',
-            'https://picsum.photos/seed/slide3/1200/500',
-            'https://picsum.photos/seed/slide4/1200/500',
-            'https://picsum.photos/seed/slide5/1200/500',
+            'https://umamedu.com/storage/post-cover-images/01KCTQZEPPAV3BR7W8R9JWH4BT.jpg',
+            'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=500&q=80',
+            'https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=500&q=80',
         ],
         autoplay: true,
         autoplayInterval: 3000,
@@ -21,12 +19,12 @@
             }
         }
     }">
-        <div class="relative overflow-hidden rounded-xl">
+        <div class="relative overflow-hidden">
             <!-- Slides Container -->
             <div class="flex transition-transform duration-500 ease-in-out" :style="`transform: translateX(-${activeSlide * 100}%)`">
                 <template x-for="(slide, index) in slides" :key="index">
                     <div class="w-full flex-shrink-0">
-                        <div class="relative" style="padding-top: 41.66%;"> {{-- 1200x500 aspect ratio --}}
+                        <div class="relative" style="padding-top: 31.25%;"> {{-- 1600x500 aspect ratio --}}
                             <img :src="slide" alt="Image slide" class="absolute top-0 left-0 w-full h-full object-cover">
                         </div>
                     </div>
@@ -57,7 +55,9 @@
             </div>
         </div>
     </div>
+@endsection
 
+@section('content')
     <div class="container mx-auto fade-in">
         <!-- Carousel -->
         <div class="mb-8 relative rounded-xl overflow-hidden shadow-xl hover-lift" x-data="{

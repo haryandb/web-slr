@@ -243,6 +243,8 @@
 <body class="bg-gray-100 flex flex-col min-h-screen">
 @include('layouts._header')
 
+@yield('hero')
+
 <main class="flex-grow container mx-auto p-4">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
         <div class="md:col-span-8">
