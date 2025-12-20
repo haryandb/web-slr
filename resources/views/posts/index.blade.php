@@ -1,60 +1,58 @@
 @extends('layouts.app')
 
 @section('hero')
-    <!-- Image Slider -->
-    <div class="mb-8" x-data="{
-        activeSlide: 0,
-        slides: [
-            'https://umamedu.com/storage/post-cover-images/01KCTQZEPPAV3BR7W8R9JWH4BT.jpg',
-            'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=500&q=80',
-            'https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=500&q=80',
-        ],
-        autoplay: true,
-        autoplayInterval: 3000,
-        init() {
-            if (this.autoplay) {
-                setInterval(() => {
-                    this.activeSlide = (this.activeSlide + 1) % this.slides.length;
-                }, this.autoplayInterval);
+    @if($sliderImages->isNotEmpty())
+        <!-- Image Slider -->
+        <div class="mb-8" x-data="{
+            activeSlide: 0,
+            slides: {{ json_encode($sliderImages->map(fn($image) => asset('storage/' . $image->image_path))) }},
+            autoplay: true,
+            autoplayInterval: 3000,
+            init() {
+                if (this.autoplay) {
+                    setInterval(() => {
+                        this.activeSlide = (this.activeSlide + 1) % this.slides.length;
+                    }, this.autoplayInterval);
+                }
             }
-        }
-    }">
-        <div class="relative overflow-hidden">
-            <!-- Slides Container -->
-            <div class="flex transition-transform duration-500 ease-in-out" :style="`transform: translateX(-${activeSlide * 100}%)`">
-                <template x-for="(slide, index) in slides" :key="index">
-                    <div class="w-full flex-shrink-0">
-                        <div class="relative" style="padding-top: 31.25%;"> {{-- 1600x500 aspect ratio --}}
-                            <img :src="slide" alt="Image slide" class="absolute top-0 left-0 w-full h-full object-cover">
+        }">
+            <div class="relative overflow-hidden">
+                <!-- Slides Container -->
+                <div class="flex transition-transform duration-500 ease-in-out" :style="`transform: translateX(-${activeSlide * 100}%)`">
+                    <template x-for="(slide, index) in slides" :key="index">
+                        <div class="w-full flex-shrink-0">
+                            <div class="relative" style="padding-top: 31.25%;"> {{-- 1600x500 aspect ratio --}}
+                                <img :src="slide" alt="Image slide" class="absolute top-0 left-0 w-full h-full object-cover">
+                            </div>
                         </div>
-                    </div>
-                </template>
-            </div>
+                    </template>
+                </div>
 
-            <!-- Navigation Buttons -->
-            <button @click="activeSlide = (activeSlide - 1 + slides.length) % slides.length"
-                class="absolute top-1/2 left-4 -translate-y-1/2 bg-white bg-opacity-20 backdrop-blur-sm text-white p-3 rounded-full shadow-lg focus:outline-none">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                </svg>
-            </button>
-            <button @click="activeSlide = (activeSlide + 1) % slides.length"
-                class="absolute top-1/2 right-4 -translate-y-1/2 bg-white bg-opacity-20 backdrop-blur-sm text-white p-3 rounded-full shadow-lg focus:outline-none">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                </svg>
-            </button>
+                <!-- Navigation Buttons -->
+                <button @click="activeSlide = (activeSlide - 1 + slides.length) % slides.length"
+                    class="absolute top-1/2 left-4 -translate-y-1/2 bg-white bg-opacity-20 backdrop-blur-sm text-white p-3 rounded-full shadow-lg focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                </button>
+                <button @click="activeSlide = (activeSlide + 1) % slides.length"
+                    class="absolute top-1/2 right-4 -translate-y-1/2 bg-white bg-opacity-20 backdrop-blur-sm text-white p-3 rounded-full shadow-lg focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
 
-            <!-- Dots Indicator -->
-            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
-                <template x-for="(slide, index) in slides" :key="index">
-                    <button @click="activeSlide = index"
-                        :class="{ 'bg-white': activeSlide === index, 'bg-white/50': activeSlide !== index }"
-                        class="w-3 h-3 rounded-full transition-colors"></button>
-                </template>
+                <!-- Dots Indicator -->
+                <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
+                    <template x-for="(slide, index) in slides" :key="index">
+                        <button @click="activeSlide = index"
+                            :class="{ 'bg-white': activeSlide === index, 'bg-white/50': activeSlide !== index }"
+                            class="w-3 h-3 rounded-full transition-colors"></button>
+                    </template>
+                </div>
             </div>
         </div>
-    </div>
+    @endif
 @endsection
 
 @section('content')

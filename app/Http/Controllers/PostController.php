@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Post;
+use App\Models\SliderImage;
 use App\Models\Tag;
 use App\Queries\PostQuery;
 use App\Queries\TagQuery;
@@ -27,6 +28,8 @@ class PostController extends Controller
 
         $profilPosts = PostQuery::profilPosts(4);
 
+        $sliderImages = SliderImage::active()->orderBy('order')->get();
+
         return view(
             'posts.index',
             compact(
@@ -35,7 +38,8 @@ class PostController extends Controller
                 'popularTags',
                 'videos',
                 'popularPostsThisWeek',
-                'profilPosts'
+                'profilPosts',
+                'sliderImages'
             ),
         );
     }
