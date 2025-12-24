@@ -7,6 +7,7 @@
         <h1 class="text-4xl font-bold text-gray-800 mb-4">{{ $post->title }}</h1>
         <p class="text-gray-600 text-sm mb-4">
             By {{ $post->author->name ?? 'Unknown' }} on {{ $post->published_at->format('M d, Y') }}
+                <span class="ml-2 text-gray-500">{{ number_format($post->views_count) }}x dibaca</span>
         </p>
 
         <div class="mb-4">

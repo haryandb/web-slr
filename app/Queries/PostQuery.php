@@ -85,7 +85,7 @@ class PostQuery
             ->withCategory()
             ->nonVideo()
             ->orderBy('published_at', 'desc')
-            ->paginate(4);
+            ->paginate(10);
     }
 
     public static function latestVideos($limit = 4)

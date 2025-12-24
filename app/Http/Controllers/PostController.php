@@ -16,7 +16,7 @@ class PostController extends Controller
 {
     public function index()
     {
-        $latestPosts = PostQuery::latestPosts(5);
+        $latestPosts = PostQuery::latestPosts(12);
 
         $posts = PostQuery::latestPostsNonVideo();
 
@@ -61,6 +61,8 @@ class PostController extends Controller
 
         $relatedPosts = PostQuery::releatedPosts($post);
         $profilPosts = PostQuery::profilPosts(4);
+
+        $post->loadCount('views');
 
         return view(
             'posts.show',
